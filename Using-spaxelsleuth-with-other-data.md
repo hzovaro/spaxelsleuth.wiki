@@ -15,4 +15,4 @@ For example, the `utils` submodule contains the following functions to calculate
 * `misc.compute_log_columns()` - compute log quantities 
 * `misc.compute_component_offsets()` - compute offsets between kinematic components, e.g. difference in LOS velocity between the narrow and broad emission line components
 
-To apply all of these functions to a DataFrame in the correct order, you can simply use `utils.addcolumns.add_columns()`. 
+`utils.addcolumns.add_columns()` is a convenience function that will apply all of these functions to a DataFrame in the correct order.
