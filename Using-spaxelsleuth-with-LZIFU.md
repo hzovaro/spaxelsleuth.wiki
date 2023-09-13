@@ -1,5 +1,5 @@
 `spaxelsleuth` works directly with data output by [LZIFU](https://github.com/hoiting/LZIFU). Simply modify your configuration file to point to your LZIFU data products as follows:
-```!json
+```json
 {
     "lzifu": {
         "output_path": "/some/path/spaxelsleuth_outputs/",
