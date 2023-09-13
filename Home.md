@@ -10,11 +10,11 @@ Welcome to the spaxelsleuth wiki!
 
 * [[Installation and requirements|Installation-and-requirements]]
 * Usage
-   * [[Using spaxelsleuth with SAMI data|SAMI]]
+   * [[Using spaxelsleuth with SAMI data|Using-spaxelsleuth-with-SAMI]]
       * Quick start guide 
       * Downloading SAMI data
-   * [[Using spaxelsleuth with LZIFU data|LZIFU]]
-   * [[Using spaxelsleuth with S7 data|S7]] 
+   * [[Using spaxelsleuth with LZIFU data|Using-spaxelsleuth-with-LZIFU]]
+   * [[Using spaxelsleuth with S7 data|Using-spaxelsleuth-with-S7]] 
    * [[Using spaxelsleuth with other data|Using-spaxelsleuth-with-other-data]] 
 * [[Implementation details|Implementation-details]]
 * [[Column descriptions|Column-descriptions]]
