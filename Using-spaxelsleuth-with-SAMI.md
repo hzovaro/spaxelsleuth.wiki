@@ -61,6 +61,14 @@ df = load_sami_df(ncomponents="recom",
                   debug=DEBUG)
 ```
 
+`df_metadata` contains "metadata" (e.g. stellar masses, coordinates, redshifts) for each galaxy and should look like this:
+
+<img width="1327" alt="image" src="https://github.com/hzovaro/spaxelsleuth/assets/8605672/d9177a24-7131-4e9e-89ab-2b2d195731fb">
+
+`df` is the DataFrame containing the spaxel-by-spaxel information for each galaxy and should look like this:
+
+<img width="1259" alt="image" src="https://github.com/hzovaro/spaxelsleuth/assets/8605672/9a44b8e9-008d-4a60-a308-b8d8697bf543">
+
 6. Do your analysis - e.g., make some plots:
 
 ```!py
