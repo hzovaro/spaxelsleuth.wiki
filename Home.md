@@ -8,12 +8,14 @@ Welcome to the spaxelsleuth wiki!
 
 ## Contents
 
-* Installation and requirements
+* [[Installation and requirements|Installation-and-requirements]]
 * Usage
-   * SAMI
+   * [[Using spaxelsleuth with SAMI data|SAMI]]
       * Quick start guide 
       * Downloading SAMI data
-   * 
-* Column description
+   * [[Using spaxelsleuth with LZIFU data|LZIFU]]
+   * [[Using spaxelsleuth with S7 data|S7]] 
+* [[Implementation details|Details]]
+* [[Column descriptions|Column-descriptions]]
 
 
