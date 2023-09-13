@@ -15,8 +15,7 @@ Welcome to the spaxelsleuth wiki!
       * Downloading SAMI data
    * [[Using spaxelsleuth with LZIFU data|LZIFU]]
    * [[Using spaxelsleuth with S7 data|S7]] 
-   * [[Using spaxelsleuth with other data|Using-spaxelsleuth-with-other-data
-]] 
+   * [[Using spaxelsleuth with other data|Using-spaxelsleuth-with-other-data]] 
 * [[Implementation details|Implementation-details]]
 * [[Column descriptions|Column-descriptions]]
 
