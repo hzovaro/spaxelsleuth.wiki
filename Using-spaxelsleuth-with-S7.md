@@ -1,5 +1,5 @@
 `spaxelsleuth` also works with data from the [Siding Spring Southern Seyfert Spectroscopic Snapshot Survey (S7)](https://miocene.anu.edu.au/S7/). Simply modify your configuration file to point to your S7 data products as follows:
-```!json
+```json
 {
     "s7": {
         "output_path": "/some/path/spaxelsleuth_outputs/",
