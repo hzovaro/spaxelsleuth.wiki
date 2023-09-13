@@ -1,4 +1,4 @@
-`spaxelsleuth` contains a number of useful tools and functions you can use to manipulate data from any IFU survey or observations, as long as the data is presented in the correct format. See the "column descriptions" section below for details on the naming conventions for various quantities. 
+`spaxelsleuth` contains a number of useful tools and functions you can use to manipulate data from any IFU survey or observations, as long as the data is presented in the correct format. See the [[column descriptions page|Column-descriptions]] for details on the naming conventions for various quantities. 
 
 For example, the `utils` submodule contains the following functions to calculate various quantities and perform actions on a supplied DataFrame:
 * `dqcut.compute_SN()` - compute emission line S/N
