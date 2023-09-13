@@ -80,3 +80,6 @@ Each spaxel is assigned one of the following spectral classification, based on t
 *Functions*: `utils.linefns.compute_SFR()`
 
 SFRs are computed from the Hɑ luminosity using the calibration of Calzetti (2013), which assumes a stellar mass range 0.1 – 100 M_sun, star formation timescape >= 6 Myr, a temperature 10000 K, and an electron density 100 cm^-3. *Note: since SFR maps are provided with SAMI DR3, `spaxelsleuth` uses these values rather than computing new ones for the SAMI data set.*
+
+# Distances 
+Where redshifts are available, distances are computed from the redshifts assuming a flat ΛCDM cosmology with H0 = 70 km/s/Mpc, ΩM = 0.3 and ΩΛ = 0.7. 
