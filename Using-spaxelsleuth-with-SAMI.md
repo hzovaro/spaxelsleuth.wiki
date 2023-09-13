@@ -87,6 +87,11 @@ plot2dhistcontours(df=df,
 plt.show()
 ```
 
+Which should produce the outputs
+![image](https://github.com/hzovaro/spaxelsleuth/assets/8605672/b9d21fac-f0fb-487b-a100-6e564b968910)
+![image](https://github.com/hzovaro/spaxelsleuth/assets/8605672/38711bf8-aaa4-4db3-b461-cbef20b54e03)
+
+
 # Downloading SAMI data
 
 ## SAMI Data Products 
