@@ -4,9 +4,9 @@ A Jupyter notebook showing you how to get up and running with `spaxelsleuth` usi
 
 The most basic way to use `spaxelsleuth` with SAMI data is as follows:
 
-1. Download the SAMI data following the steps below.
+1. **Download the SAMI data** following the steps below.
 
-2. Create a config file and save it as `/path/to/config/file/.my_custom_config`:
+2. **Create a config file** and save it as `/path/to/config/file/.my_custom_config`:
 
 ```!json
 {
@@ -18,14 +18,14 @@ The most basic way to use `spaxelsleuth` with SAMI data is as follows:
 }
 ```
 
-3. Load the config file:
+3. **Load the config file:**
 
 ```!py
 from spaxelsleuth import load_user_config
 load_user_config("/path/to/config/file/.my_custom_config.json")
 ```
 
-4. Create the metadata DataFrame, which containts redshifts, stellar masses, and other "global" galaxy properties for each SAMI galaxy:
+4. **Create the metadata DataFrame**, which containts redshifts, stellar masses, and other "global" galaxy properties for each SAMI galaxy:
 
 ```!py
 from spaxelsleuth.loaddata.sami import make_sami_metadata_df
@@ -33,7 +33,7 @@ import os
 make_sami_metadata_df(nthreads=os.cpu_count())
 ```
 
-5. Create the SAMI spaxel DataFrame:
+5. **Create the SAMI spaxel DataFrame**:
 ```!py
 from spaxelsleuth.loaddata.sami import make_sami_df
 DEBUG = True
@@ -49,7 +49,7 @@ where `DEBUG = True` will cause `make_sami_df` to run only on a subset of 10 gal
 
 See the docstrings within for details on how to process data with different emission line fitting and/or binning schemes, how to apply different S/N cuts, etc. **Note that you will need approximately 8 GB to store the DataFrame containing all SAMI galaxies.**
 
-5. After running `make_sami_df()`, load the DataFrames:
+5. **Load the DataFrames**:
 
 ```!py
 from spaxelsleuth.loaddata.sami import load_sami_df, load_sami_metadata_df
@@ -61,15 +61,15 @@ df = load_sami_df(ncomponents="recom",
                   debug=DEBUG)
 ```
 
-`df_metadata` contains "metadata" (e.g. stellar masses, coordinates, redshifts) for each galaxy and should look like this:
+where `df_metadata` contains "metadata" (e.g. stellar masses, coordinates, redshifts) for each galaxy and should look like this:
 
 <img width="1327" alt="image" src="https://github.com/hzovaro/spaxelsleuth/assets/8605672/d9177a24-7131-4e9e-89ab-2b2d195731fb">
 
-`df` is the DataFrame containing the spaxel-by-spaxel information for each galaxy and should look like this:
+and `df` is the DataFrame containing the spaxel-by-spaxel information for each galaxy and should look like this:
 
 <img width="1259" alt="image" src="https://github.com/hzovaro/spaxelsleuth/assets/8605672/9a44b8e9-008d-4a60-a308-b8d8697bf543">
 
-6. Do your analysis - e.g., make some plots:
+6. **Do your analysis** - e.g., make some plots:
 
 ```!py
 # Histograms showing the distribution in velocity dispersion
@@ -95,7 +95,7 @@ plot2dhistcontours(df=df,
 plt.show()
 ```
 
-Which should produce the outputs
+Which (depending on the galaxies for which you have data) should produce the outputs
 ![image](https://github.com/hzovaro/spaxelsleuth/assets/8605672/b9d21fac-f0fb-487b-a100-6e564b968910)
 ![image](https://github.com/hzovaro/spaxelsleuth/assets/8605672/38711bf8-aaa4-4db3-b461-cbef20b54e03)
 
