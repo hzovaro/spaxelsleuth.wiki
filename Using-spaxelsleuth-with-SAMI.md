@@ -41,7 +41,7 @@ make_sami_df(bin_type="default",
              eline_SNR_min=5, 
              correct_extinction=True,
              metallicity_diagnostics=["R23_KK04"],
-             nthreads=N)
+             nthreads=os.cpu_count())
 ```
 where `N` is the number of threads you would like to use. 
 
