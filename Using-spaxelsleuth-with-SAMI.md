@@ -8,7 +8,7 @@ The most basic way to use `spaxelsleuth` with SAMI data is as follows:
 
 2. **Create a config file** and save it as `/path/to/config/file/.my_custom_config`:
 
-```!json
+```json
 {
     "sami": {
         "output_path": "/some/path/spaxelsleuth_outputs/",
@@ -20,21 +20,21 @@ The most basic way to use `spaxelsleuth` with SAMI data is as follows:
 
 3. **Load the config file:**
 
-```!py
+```py
 from spaxelsleuth import load_user_config
 load_user_config("/path/to/config/file/.my_custom_config.json")
 ```
 
 4. **Create the metadata DataFrame**, which containts redshifts, stellar masses, and other "global" galaxy properties for each SAMI galaxy:
 
-```!py
+```py
 from spaxelsleuth.loaddata.sami import make_sami_metadata_df
 import os
 make_sami_metadata_df(nthreads=os.cpu_count())
 ```
 
 5. **Create the SAMI spaxel DataFrame**:
-```!py
+```py
 from spaxelsleuth.loaddata.sami import make_sami_df
 DEBUG = True
 make_sami_df(bin_type="default", 
@@ -51,7 +51,7 @@ See the docstrings within for details on how to process data with different emis
 
 5. **Load the DataFrames**:
 
-```!py
+```py
 from spaxelsleuth.loaddata.sami import load_sami_df, load_sami_metadata_df
 df_metadata = load_sami_metadata_df()
 df = load_sami_df(ncomponents="recom",
@@ -71,7 +71,7 @@ and `df` is the DataFrame containing the spaxel-by-spaxel information for each g
 
 6. **Do your analysis** - e.g., make some plots:
 
-```!py
+```py
 # Histograms showing the distribution in velocity dispersion
 import matplotlib.pyplot as plt
 from astropy.visualization import hist
