@@ -30,6 +30,7 @@ in the top-level spaxelsleuth directory.
 * astropy
 * extinction
 * ipympl (*only required for example notebooks*)
+* logging
 * matplotlib
 * pandas
 * pytables
