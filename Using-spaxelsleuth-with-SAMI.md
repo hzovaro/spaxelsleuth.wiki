@@ -43,7 +43,6 @@ make_sami_df(bin_type="default",
              metallicity_diagnostics=["R23_KK04"],
              nthreads=os.cpu_count())
 ```
-where `N` is the number of threads you would like to use. 
 
 See the docstrings within for details on how to process data with different emission line fitting and/or binning schemes, how to apply different S/N cuts, etc. **Note that you will need approximately 8 GB to store the DataFrame containing all SAMI galaxies.**
 
