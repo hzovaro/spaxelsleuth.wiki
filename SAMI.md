@@ -139,11 +139,11 @@ SAMI galaxy "metadata", such as galaxy redshifts and stellar masses, is also req
 * `sami_VisualMorphologyDR3.csv`
 * `sami_CubeObs.csv`.
 
-### Sample cuts
+# Sample cuts
 
 Using the DR3 `CubeObs` table as described in Croom et al. (2021), galaxies with bad sky subtraction residuals (as indicated by `WARNSKYR` and `WARNSKYB`), those with flux calibration issues (`WARNFCAL` and `WARNFCBR`), and those containing multiple objects in the SAMI field-of-view (`WARNMULT`) are removed, leaving 2997 unique galaxies. 
 
-### Additional information
+# Additional information
 
 * **Distances** are computed from the redshifts assuming a flat ΛCDM cosmology with H0 = 70 km/s/Mpc, ΩM = 0.3 and ΩΛ = 0.7. For the SAMI sample, the flow-corrected redshifts are used to compute distances when available. 
 * **Morphologies** are taken from the `VisualMorphologyDR3` catalogue. For simplicity, the `?`, `No agreement` and `Unknown` categories are all merged into a single category labelled `Unknown`.
