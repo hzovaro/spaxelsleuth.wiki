@@ -8,4 +8,12 @@ Welcome to the spaxelsleuth wiki!
 
 ## Contents
 
+* Installation and requirements
+* Usage
+   * SAMI
+      * Quick start guide 
+      * Downloading SAMI data
+   * 
+* Column description
+
 
