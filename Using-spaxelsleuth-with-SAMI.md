@@ -36,16 +36,18 @@ make_sami_metadata_df(nthreads=os.cpu_count())
 5. Create the SAMI spaxel DataFrame:
 ```!py
 from spaxelsleuth.loaddata.sami import make_sami_df
+DEBUG = True
 make_sami_df(bin_type="default", 
              ncomponents="recom", 
              eline_SNR_min=5, 
              correct_extinction=True,
              metallicity_diagnostics=["R23_KK04"],
-             nthreads=os.cpu_count())
+             nthreads=os.cpu_count(),
+             debug=DEBUG)
 ```
+where `DEBUG = True` will cause `make_sami_df` to run only on a subset of 10 galaxies to save time (and disk space). 
 
 See the docstrings within for details on how to process data with different emission line fitting and/or binning schemes, how to apply different S/N cuts, etc. **Note that you will need approximately 8 GB to store the DataFrame containing all SAMI galaxies.**
-
 
 5. After running `make_sami_df()`, load the DataFrames:
 
@@ -55,7 +57,8 @@ df_metadata = load_sami_metadata_df()
 df = load_sami_df(ncomponents="recom",
                   bin_type="default",
                   eline_SNR_min=5,
-                  correct_extinction=True)
+                  correct_extinction=True,
+                  debug=DEBUG)
 ```
 
 6. Do your analysis - e.g., make some plots:
@@ -80,6 +83,8 @@ plot2dhistcontours(df=df,
               col_y=f"log HALPHA EW (total)",
               col_z="count", log_z=True,
               plot_colorbar=True)
+
+plt.show()
 ```
 
 # Downloading SAMI data
