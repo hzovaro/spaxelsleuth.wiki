@@ -35,6 +35,5 @@ in the top-level spaxelsleuth directory.
 * pandas
 * pytables
 * scipy
-* tqdm
 A full list of required packages is given in `requirements.txt`. 
  
