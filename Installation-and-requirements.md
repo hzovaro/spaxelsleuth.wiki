@@ -1,39 +1,26 @@
 ## Installation
 
-You can download and install spaxelsleuth in one of the following ways:
-
-### Option 1: use `pip`
-
-Download and install from github using pip as follows:
-```
-pip install git+https://github.com/hzovaro/spaxelsleuth.git
-```
-
-### Option 2: download and install the source files manually 
-
-* click [Download Zip](https://github.com/hzovaro/spaxelsleuth.git) on the front page of the GitHub repo, or
-* clone into the git repository using
+The simplest way to install spaxelsleuth is to download the zipped source files either from the [releases page](https://github.com/hzovaro/spaxelsleuth/releases/) or directly cloning into the repository using 
 ```
 git clone https://github.com/hzovaro/spaxelsleuth.git
 ```
-and then install using 
+Then, cd into the top-level spaxelsleuth directory, and use 
 ```
-python setup.py install
+pip install .
 ```
-in the top-level spaxelsleuth directory.
 
 ## Requirements 
 
-`spaxelsleuth` has been tested only in **python 3.10**. I cannot guarantee that it will work with earlier versions of python. I recommend creating a python 3.10 virtual environment using e.g. conda and then installing the prerequisite packages.
+`spaxelsleuth` requires **python 3.10 or later**. I cannot guarantee that it will work with earlier versions of python. I recommend creating a python 3.10 virtual environment using e.g. conda and then installing the prerequisite packages.
 
-`spaxelsleuth` requires the following packages to run:
+`spaxelsleuth` requires the following packages:
 * astropy
-* extinction
-* ipympl (*only required for example notebooks*)
-* logging
 * matplotlib
-* pandas
-* pytables
 * scipy
-A full list of required packages is given in `requirements.txt`. 
+* extinction
+* matplotlib
+* numpy
+* pandas
+
+If spaxelsleuth is installed using pip, it will throw an error if you are missing any of the required packages. 
  
