@@ -79,8 +79,8 @@ In the table, \<component\> represents which Gaussian emission line component th
 | Median SNR (B, 2R_e)                                                             | Median signal-to-noise ratio in the B data cube measured within 2R_e (circularised MGE R_e) |
 | Median SNR (R, 2R_e)                                                             | Median signal-to-noise ratio in the R data cube measured within 3R_e (circularised MGE R_e) |
 | **Coordinates and geometry** |  |
-| Galaxy centre x0_px (projected, arcsec)                                          | x-coordinate of galaxy centre in arcsec relative to bottom-left corner of image |
-| Galaxy centre y0_px (projected, arcsec)                                          | y-coordinate of galaxy centre in arcsec relative to bottom-left corner of image |
+| x_0 (arcsec)                                          | x-coordinate of galaxy centre in arcsec relative to bottom-left corner of image |
+| y_0 (arcsec)                                          | y-coordinate of galaxy centre in arcsec relative to bottom-left corner of image |
 | x (projected, arcsec)                                                            | Projected x-coordinate of spaxel (or bin centre) in arcsec relative to bottom-left corner of image                 |
 | y (projected, arcsec)                                                            | Projected y-coordinate of spaxel (or bin centre) in arcsec relative to bottom-left corner of image                 |
 | x (relative to galaxy centre, deprojected, arcsec)                               | De-projected x-coordinate of spaxel (or bin centre) in arcsec relative to galaxy centre |
@@ -133,8 +133,8 @@ In the table, \<component\> represents which Gaussian emission line component th
 | log SFR surface density error (lower) (\<component\>)                              | Lower 1-sigma uncertainty on log SFR surface density (\<component\>) |
 | log SFR surface density error (upper) (\<component\>)                              | Upper 1-sigma uncertainty on log SFR surface density (\<component\>) |
 |**Other emission line quantities** |  |
-| HALPHA lambda_obs (\<component\>) (Å)                                              | Observed central wavelength of HALPHA in Angstroms |
-| HALPHA sigma_gas (\<component\>) (Å)                                               | Gaussian sigma of HALPHA in Angstroms                                                   |
+| HALPHA lambda_obs (Å) (\<component\>)                                              | Observed central wavelength of HALPHA in Angstroms |
+| HALPHA sigma_gas (Å) (\<component\>)                                               | Gaussian sigma of HALPHA in Angstroms                                                   |
 | HALPHA A (\<component\>)                                                           | Gaussian Amplitude of HALPHA in 'flux units' |
 | HALPHA A/N (measured)                                                            | Halpha amplitude-to-noise measured directly from the spectrum. Measured as as ...  |
 |**Extinction parameters** |  |
@@ -172,11 +172,11 @@ In the table, \<component\> represents which Gaussian emission line component th
 | log O3 (\<component\>)                                                             | log OIII5007 / HBETA ratio |
 | log O3 error (lower) (\<component\>)                                               | Lower 1-sigma uncertainty on log OIII5007 / HBETA ratio |
 | log O3 error (upper) (\<component\>)                                               | Upper 1-sigma uncertainty on log OIII5007 / HBETA ratio |
-| S2 ratio (\<component\>)                                                           | SII6716/SII6731 ratio |
-| S2 ratio error (\<component\>)                                                     | 1-sigma uncertainty on the SII6716/SII6731 ratio |
-| log S2 ratio (\<component\>)                                                       | log SII6716/SII6731 ratio |
-| log S2 ratio error (lower) (\<component\>)                                         | Lower 1-sigma uncertainty on log SII6716/SII6731 ratio |
-| log S2 ratio error (upper) (\<component\>)                                         | Upper 1-sigma uncertainty on log SII6716/SII6731 ratio |
+| [SII] ratio (\<component\>)                                                           | SII6716/SII6731 ratio |
+| [SII] ratio error (\<component\>)                                                     | 1-sigma uncertainty on the SII6716/SII6731 ratio |
+| log [SII] ratio (\<component\>)                                                       | log SII6716/SII6731 ratio |
+| log [SII] ratio error (lower) (\<component\>)                                         | Lower 1-sigma uncertainty on log SII6716/SII6731 ratio |
+| log [SII] ratio error (upper) (\<component\>)                                         | Upper 1-sigma uncertainty on log SII6716/SII6731 ratio |
 | **Spectral categories** |  |
 | BPT (numeric) (\<component\>)                                                      | BPT category (numerical representation)  |
 | BPT (\<component\>)                                                                | BPT category (string representation)  |
