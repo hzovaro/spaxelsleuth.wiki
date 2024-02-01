@@ -215,7 +215,7 @@ In the table, \<component\> represents which Gaussian emission line component th
 | vgrad_cut                                                                        | True if beam smearing cuts have been applied to gas velocity dispersion measurements  |
 | sigma_gas_SNR_cut                                                                | True if S/N cuts have been applied to gas velocity dispersion measurements  |
 | stekin_cut                                                                       | True if stellar kinematics data quality and S/N cuts have been applied |
-| Extinction correction applied                                                    | True if extinction correction has been applied to emission line fluxes  |
+| correct_extinction                                                    | True if extinction correction has been applied to emission line fluxes  |
 | **Data quality and S/N flags** |  |
 | Beam smearing flag (\<component\>)                                                 | True if sigma_gas < 2 * v_grad |
 | Low sigma_gas S/N flag (\<component\>)                                             | True if sigma_obs S/N < sigma_obs target S/N |
