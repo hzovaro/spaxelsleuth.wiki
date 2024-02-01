@@ -222,6 +222,10 @@ In the table, \<component\> represents which Gaussian emission line component th
 | Bad stellar kinematics                                                           | True if stellar kinematics do not meet the minimum data quality and S/N requirements given in Croom et al. (2021) (p18) |
 | Low flux S/N flag - \<line\> (\<component\>)                                         | True if \<line\> S/N < eline_SNR_min |
 | Missing flux flag - \<line\> (\<component\>)                                         | True if \<line\> flux is NaN but the corresponding error is finite |
+| Missing v_gas flag (\<component\>)                                            | True if v_gas flag (\<component\>) is NaN but the corresponding error is finite |
+| Missing sigma_gas flag (\<component\>)                                            | True if sigma_gas flag (\<component\>) is NaN but the corresponding error is finite |
+| Missing v_* flag                                           | True if v_* flag is NaN but the corresponding error is finite |
+| Missing sigma_* flag                                           | True if sigma_* flag is NaN but the corresponding error is finite |
 | Low flux fraction flag - \<line\> (\<component\>)                                    | True if \<line\> amplitude (\<component\>) < 0.05 * \<line\> amplitude (component 1) |
 | Low amplitude flag - \<line\> (\<component\>)                                        | True if \<line\> (\<component\>) < 3 * RMS noise in the rest-frame wavelength range  |
 | Missing components flag (\<component\>)                                            | True if any kinematic components in this spaxel fail to meet minimum data quality and S/N requirements |
