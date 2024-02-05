@@ -18,7 +18,6 @@ pip install .
 * matplotlib
 * scipy
 * extinction
-* matplotlib
 * numpy
 * pandas
 
