@@ -1,6 +1,6 @@
-`spaxelsleuth` is designed to be modular such that it is straightforward to implement support for processing data from new sources. 
+`spaxelsleuth` is designed to be modular such that it is straightforward to implement support for processing data from new sources.
 
-## How does it work?
+# How does it work?
 
 `spaxelsleuth.io` is the module containing functions for with creating and loading DataFrames. It contains the following submodules:
 * `io.io`: generic functions for creating and loading both the "metadata" and the "full" spaxelsleuth DataFrames:
@@ -19,11 +19,11 @@
 * `io.lzifu.py`:
 and so on. 
 
-## Requirements
+# Requirements
 
 In order to implement support for data from a new source (which we will call `mysurvey` in this example), carry out the following steps:
 
-### 1. Edit your configuration file 
+# 1. Edit your configuration file 
 Add a new entry to your local configuration file called `mysurvey` with key/value pairs as follows:
 ```json
     "mysurvey": {
@@ -53,15 +53,15 @@ Add a new entry to your local configuration file called `mysurvey` with key/valu
     },
 ```
 
-## 2. Create a new module called `mysurvey` 
+# 2. Create a new module called `mysurvey` 
 
 `mysurvey` should contain the following functions: 
 1. `process_galaxies()` (required)
 2. `make_metadata_df()` (optional)
 
-### `process_galaxies(args)`
+## `process_galaxies(args)`
 
-#### Inputs
+### Inputs
 
 `args`, which is a list that is expanded as follows:
 ```python
@@ -78,7 +78,7 @@ where
 
 Note that you don't have to actually use any of these arguments if you don't want to. For example, if `mysurvey` only has data in a single binning scheme then the `bin_type` argument may be unused; similarly, there may be no need for you to access the information in `df_metadata`. 
 
-#### Outputs
+### Outputs
 
 `process_gals()` must return a tuple of the form 
 ```python
@@ -86,16 +86,26 @@ Note that you don't have to actually use any of these arguments if you don't wan
 ```
 where 
 * `rows_arr` is a 2D array such that each row represents measurements from a single spaxel (or spatial bin) and each column represents a different quantity. 
-* `colnames` is a list of strings corresponding to the columns in `rows_arr`. These **must** be in the same order - i.e., `colnames[0]` must correspond to the quantity in column `rows_arr[:, 0]` and so on. 
-Note that the galaxy ID **must** be stored as a column as "ID". 
+* `colnames` is a list of strings corresponding to the columns in `rows_arr`. 
+    * These **must** be in the same order - i.e., `colnames[0]` must correspond to the quantity in column `rows_arr[:, 0]` and so on. 
+    * The galaxy ID **must** be stored as a column as "ID". 
+    * Column names **must** follow the naming conventions in [[column descriptions page|Column-descriptions]] - e.g., total H$alpha$ fluxes must be stored as "HALPHA (total)" and not "Halpha (total)" or "HALPHA (tot)", otherwise other spaxelsleuth functions will not work. 
 
-### `make_metadata_df()`
+## `make_metadata_df()`
 
-#### Inputs 
+### Inputs 
 No inputs are required, although you can provide input arguments if you wish. These must be passed to `io.make_metadata_df()`. 
 
-#### Outputs
+### Outputs
 The function itself must return nothing, but this function **must** save a metadata DataFrame to `settings["mysurvey"]["output_path"]`. Any filename can be used, with the caveat that you must 
+
+## `load_metadata_df()`
+
+### Inputs 
+None.
+
+### Outputs
+The metadata DataFrame. It is recommended that you raise a `FileNotFoundError` exception if the DataFrame cannot be found. 
 
 ## Template
 Below is a template you can use to get started.
@@ -154,7 +164,6 @@ def process_galaxies(args):
 
 
 def make_metadata_df(arg1, arg2):
-
     # Load a .csv file containing galaxy metadata 
     df_metadata = pd.read_csv("some_metadata_file")
 
@@ -191,24 +200,3 @@ def load_metadata_df():
     df_metadata = pd.read_hdf(output_path / "mysurvey_metadata.hd5")
     return df_metadata
 ```
-
-***
-
-`spaxelsleuth` contains a number of useful tools and functions you can use to manipulate data from any IFU survey or observations, as long as the data is presented in the correct format. See the [[column descriptions page|Column-descriptions]] for details on the naming conventions for various quantities. 
-
-For example, the `utils` submodule contains the following functions to calculate various quantities and perform actions on a supplied DataFrame:
-* `dqcut.compute_SN()` - compute emission line S/N
-* `dqcut.set_flags()`, `dqcut.apply_flags()` - set and apply data quality and S/N cuts 
-* `extcorr.compute_A_V()`, `extcorr.apply_extinction_correction()` - use the Balmer decrement to compute the interstellar extinction and apply extinction correction to emission line fluxes
-* `continuum.compute_EW()` - compute Ha equivalent widths 
-* `continuum.compute_continuum_luminosity()`, `linefns.compute_eline_luminosity()` - compute continuum and emission line luminosities
-* `linefns.ratio_fn()` - evaluate commonly used emission line ratios (e.g., [OIII]5007/Hbeta)
-* `linefns.bpt_fn()` - determine the BPT classification in each spaxel
-* `linefns.compute_SFR()` - compute the star formation rate from the Ha flux
-* `linefns.compute_FWHM()` - compute emission line FWHMs from Gaussian velocity dispersions
-* `metallicity.calculate_metallicity()` - compute gas-phase metallicities using a selection of strong-line diagnostics
-* `misc.compute_gas_stellar_offsets()` - compute offsets between gas and stellar kinematics 
-* `misc.compute_log_columns()` - compute log quantities 
-* `misc.compute_component_offsets()` - compute offsets between kinematic components, e.g. difference in LOS velocity between the narrow and broad emission line components
-
-`utils.addcolumns.add_columns()` is a convenience function that will apply all of these functions to a DataFrame in the correct order.
