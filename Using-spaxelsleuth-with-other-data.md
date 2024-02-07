@@ -1,3 +1,55 @@
+`spaxelsleuth` is designed to be modular such that it is straightforward to implement support for processing data from new sources. 
+
+## How does it work?
+
+`spaxelsleuth.io` is the module containing functions for with creating and loading DataFrames. It contains the following submodules:
+* `io.io`: generic functions for creating and loading both the "metadata" and the "full" spaxelsleuth DataFrames:
+    * `make_df(survey)`: creates and writes the full spaxelsleuth DataFrame for data from source `mysurvey`. Under the hood, it calls `mysurvey.process_galaxies()` for each galaxy in `mysurvey` (and runs these across multiple cores to reduce computation time), and consolidates the output into a single DataFrame in which each row represents a pixel or spatial bin and each column represents an associated quantity, e.g. `v_gas`. It then runs `utils.add_columns
+    * `load_df(survey)`: loads DataFrames created using `make_df()`. 
+    * `make_metadata_df(survey)`:
+    * `load_metadata_df(survey)`:
+* `io.sami.py`: 
+* `io.lzifu.py`:
+and so on. 
+
+## Requirements
+
+In order to implement support for data from a new source (which we will call `mysurvey` in this example), do the following.
+
+### Edit your configuration file 
+Add a new entry to your local configuration file called `mysurvey` with key/value pairs as follows:
+```json
+    "mysurvey": {
+        "data_cube_path": "mysurvey/input/",  // Path to the raw data cubes. 
+        "input_path": "mysurvey/input",       // Path to other data products.
+        "output_path": "mysurvey/output"      // Path where spaxelsleuth DataFrames will be saved.
+        "flux_units": 1e-16,  // log10 flux/flux density units for the input data; e.g., 1e-16 corresponds to units of 10^-16 erg s^-1 cm^-2 (Å^-1).
+        "ncomponents": [      // Emission line fitting options, e.g. if your data set has available emission line products resulting from 1, 2 and 3-component fits. 
+            1,
+            2,
+            3
+        ],
+        "bin_types": [        // Spatial binning scheme options.
+            "default"
+        ],
+        "eline_list": [       // List of emission lines that have been fitted to your data set.
+            "OII3726",
+            "OII3729",
+            "HBETA",
+            "OIII5007",
+            "OI6300",
+            "HALPHA",
+            "NII6583",
+            "SII6716",
+            "SII6731"
+        ],
+    },
+```
+
+### Create a new module called `mysurvey` 
+
+
+
 `spaxelsleuth` contains a number of useful tools and functions you can use to manipulate data from any IFU survey or observations, as long as the data is presented in the correct format. See the [[column descriptions page|Column-descriptions]] for details on the naming conventions for various quantities. 
 
 For example, the `utils` submodule contains the following functions to calculate various quantities and perform actions on a supplied DataFrame:
