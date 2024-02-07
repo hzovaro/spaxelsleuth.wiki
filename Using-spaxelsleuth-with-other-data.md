@@ -159,7 +159,10 @@ def make_metadata_df(arg1, arg2):
             "galaxy_name": "ID",
         })
 
-    
+    # Save to file 
+    df_metadata.to_hdf(os.path.join(settings["mysurvey"]["output_path"] / "mysurvey_metadata.hd5")
+
+    return 
 
 
 ```
