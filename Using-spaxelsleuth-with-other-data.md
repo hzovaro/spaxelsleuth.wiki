@@ -53,9 +53,54 @@ Add a new entry to your local configuration file called `mysurvey` with key/valu
     },
 ```
 
-### Create a new module called `mysurvey` 
+## Create a new module called `mysurvey` 
+
+`mysurvey` must contain the following functions: 
+
+### `process_galaxies(args)`
+
+#### Inputs
+
+`args`, which is a list that is expanded as follows:
+```python
+gg, gal, ncomponents, bin_type, df_metadata, kwargs = args 
+```
+
+where 
+* `gg` is the index of galaxy with ID `gal` in the list of galaxies processed by `make_df()`
+* `gal` is the galaxy ID, which **must** be of type `int` rather than `str`
+* `bin_type` is the binning scheme used (must be a valid entry in `settings["mysurvey"]["bin_types"]`)
+* `ncomponents` is the number of kinematic components fitted to the emission lines (must be a valid entry in `settings["mysurvey"]["ncomponents"]`)
+* `df_metadata` is the metadata DataFrame (if no such DataFrame is available, this parameter will be `None`)
+* `kwargs` is a dict of keyword arguments that are passed as extra arguments to `make_df()`. For example, say your survey contains data products corresponding to two different ways to fit stellar kinematics. Then you could pass a keyword argument to `make_df()`, for instance "stekin_fit_moments=2", and access this from within `process_galaxies` as `kwargs["stekin_fit_moments"]`. 
+
+Note that you don't have to actually use any of these arguments if you don't want to. For example, if `mysurvey` only has data in a single binning scheme then the `bin_type` argument may be unused; similarly, there may be no need for you to access the information in `df_metadata`. 
+
+#### Outputs
+
+`process_gals()` must return a tuple of the form 
+```python
+(rows_arr, colnames)
+```
+where 
+* `rows_arr` is a 2D array such that each row represents measurements from a single spaxel (or spatial bin) and each column represents a different quantity
+* `colnames` is a list of strings corresponding to the columns in `rows_arr`. These **must** be in the same order - i.e., `colnames[0]` must correspond to the quantity in column `rows_arr[:, 0]` and so on. 
+
+#### Template 
+
+```python
+
+def process_galaxies(args):
+    # Extract input arguments
+    gg, gal, ncomponents, bin_type, df_metadata, kwargs = args 
 
 
+
+    return rows_arr, colnames
+
+```
+
+***
 
 `spaxelsleuth` contains a number of useful tools and functions you can use to manipulate data from any IFU survey or observations, as long as the data is presented in the correct format. See the [[column descriptions page|Column-descriptions]] for details on the naming conventions for various quantities. 
 
