@@ -154,10 +154,21 @@ def make_metadata_df(arg1, arg2):
     # Do some calculations, e.g. calculate the angular scale
     df_metadata["kpc per arcsec"] = df_metadata["D_A (Mpc)"] * 1e3 * np.pi / 180.0 / 3600.0
 
+    # Use input arguments 
+    if arg1 == "method 1":
+        # then compute some quantity using method 1
+    elif arg1 == "method 2":
+        # then compute it using method 2, etc. 
+
     # Rename some columns to ensure consistency with spaxelsleuth column conventions, e.g. ensure that the galaxy names are stored in the "ID" column
     df_metadata = df_metadata.rename(columns={
             "galaxy_name": "ID",
         })
+
+    """
+    Tips:
+     - Check out io.sami, io.hector, io.s7 and io.lzifu for examples of how to calculate various galaxy metadata properties.
+    """
 
     # Save to file 
     df_metadata.to_hdf(os.path.join(settings["mysurvey"]["output_path"] / "mysurvey_metadata.hd5")
