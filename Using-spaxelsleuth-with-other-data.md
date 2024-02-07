@@ -119,7 +119,7 @@ None.
 The metadata DataFrame. It is recommended that you raise a `FileNotFoundError` exception if the DataFrame cannot be found. 
 
 ## Template
-Below is a template you can use to get started.
+Below is a template you can use to get started. **For now, this file must be called mysurvey.py and be saved in the spaxelsleuth/io/ folder**.
 
 ```python
 from pathlib import Path
@@ -265,7 +265,7 @@ df = load_df(
 ```
 
 # Adding your survey submodules to `spaxelsleuth`
-If you have created a submodule for a particular survey and think it might be useful for others, feel free to go ahead and create a branch! 
+If you have created a submodule for a particular survey and think it might be useful for others, feel free to create a branch and make a pull request! 
 
 
 
