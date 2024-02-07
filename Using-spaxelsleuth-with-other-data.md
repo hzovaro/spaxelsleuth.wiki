@@ -83,18 +83,52 @@ Note that you don't have to actually use any of these arguments if you don't wan
 (rows_arr, colnames)
 ```
 where 
-* `rows_arr` is a 2D array such that each row represents measurements from a single spaxel (or spatial bin) and each column represents a different quantity
+* `rows_arr` is a 2D array such that each row represents measurements from a single spaxel (or spatial bin) and each column represents a different quantity. 
 * `colnames` is a list of strings corresponding to the columns in `rows_arr`. These **must** be in the same order - i.e., `colnames[0]` must correspond to the quantity in column `rows_arr[:, 0]` and so on. 
+Note that the galaxy ID **must** be stored as a column as "ID". 
 
 #### Template 
+
+Below is a template to get you started:
 
 ```python
 
 def process_galaxies(args):
     # Extract input arguments
     gg, gal, ncomponents, bin_type, df_metadata, kwargs = args 
+    
+    # Get the x and y coordinates corresponding to measurements in your data. 
+    # For example, if you want to extract data points only from pixels in a boolean mask: 
+    y_c_list, x_c_list = np.where(mask)
 
+    # Calculate stuff and store in a dict, such that the keys are the column names and the values are 2D maps of each quantity.
+    _2dmap_dict = {}
+    _2dmap_dict["HALPHA (total)"] = halpha_total_flux_map
+    _2dmap_dict["HALPHA error (total)"] = halpha_total_flux_map_err
+    # etc.
 
+    """
+    Tips:
+     - Check out io.sami, io.hector, io.s7 and io.lzifu for examples of how to process data in different formats. 
+     - You can make use of functions in utils, misc, etc. to automate some calculations. For instance, the D4000Å break strength can be calculated using continuum.compute_d4000(). 
+     - Most of the time, the input data format will be in the form of 2D images. Use utils.misc._2d_map_to_1d_list() to convert 2D arrays into 1D arrays.
+    """
+
+    # Convert 2D maps to 1D rows 
+    rows_list = []
+    colnames = list(_2dmap_dict.keys())
+    for colname in colnames:
+        rows = _2d_map_to_1d_list(_2dmap_dict[colname], x_c_list, y_c_list, nx, ny)
+        rows_list.append(rows)
+
+    # Add galaxy ID 
+    rows_list.append([gal] * len(x_c_list))
+    colnames.append("ID")
+
+    # Transpose so that each row represents a single pixel & each column a measured quantity.
+    rows_arr = np.array(rows_list).T
+
+    logger.info(f"Finished processing galaxy {gal} ({gg})")
 
     return rows_arr, colnames
 
