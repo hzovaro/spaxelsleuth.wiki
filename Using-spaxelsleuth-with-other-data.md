@@ -5,16 +5,27 @@
 ## `spaxelsleuth.io.io`
 
 `spaxelsleuth.io.io` is the module containing generic functions for creating and loading both the "metadata" and the "full" spaxelsleuth DataFrames. It contains the following functions:
-    * `make_df(mysurvey)`: creates and writes the full `spaxelsleuth` DataFrame for data from source `mysurvey`. 
-        1. The "metadata" DataFrame corresponding to `mysurvey` is loaded if such a function exists (see `make_metadata_df()` below). 
-        2. Under the hood, it calls `mysurvey.process_galaxies()` for each galaxy in `mysurvey` (and runs these across multiple cores to reduce computation time), and consolidates the output into a single DataFrame in which each row represents a pixel or spatial bin and each column represents an associated quantity, e.g. `v_gas`. See the `process_galaxies()` section below for the required inputs and outputs of this function.
-        3. If a metadata DataFrame is present, it is merged with the full DataFrame on galaxy ID. 
-        4. `utils.add_columns()` is then called, which calculates additional data products, e.g. SFRs, extinctions, metallicities, etc. based on the columns returned by `mysurvey.process_galaxies()` and adds them to the DataFrame. Data quality and S/N cuts are optionally applied in this step via flags that can be set by the user. 
-        5. The DataFrame is then saved to file in the output directory (specified in the configuration file as `settings["mysurvey"]["output_path"]`). The filename can be specified by the user as an input argument; otherwise, it follows the formula `mysurvey_<bin_type>_<ncomponents>-comp_<extcorr>_minSNR=<eline_SNR_min>_minANR=<eline_ANR_min>_<debug>_<df_fname_tag>.hd5.`
 
-    * `load_df(mysurvey)`: loads DataFrames created using `make_df()`. 
-    * `make_metadata_df(mysurvey)`: calls `mysurvey.make_metadata_df()`. 
-    * `load_metadata_df(mysurvey)`: calls `mysurvey.load_metadata_df()`. 
+### `make_df(mysurvey)`
+
+`make_df(mysurvey)` creates and writes the full `spaxelsleuth` DataFrame for data from source `mysurvey`. 
+1. The "metadata" DataFrame corresponding to `mysurvey` is loaded if such a function exists (see `make_metadata_df()` below). 
+2. Under the hood, it calls `mysurvey.process_galaxies()` for each galaxy in `mysurvey` (and runs these across multiple cores to reduce computation time), and consolidates the output into a single DataFrame in which each row represents a pixel or spatial bin and each column represents an associated quantity, e.g. `v_gas`. See the `process_galaxies()` section below for the required inputs and outputs of this function.
+3. If a metadata DataFrame is present, it is merged with the full DataFrame on galaxy ID. 
+4. `utils.add_columns()` is then called, which calculates additional data products, e.g. SFRs, extinctions, metallicities, etc. based on the columns returned by `mysurvey.process_galaxies()` and adds them to the DataFrame. Data quality and S/N cuts are optionally applied in this step via flags that can be set by the user. 
+5. The DataFrame is then saved to file in the output directory (specified in the configuration file as `settings["mysurvey"]["output_path"]`). The filename can be specified by the user as an input argument; otherwise, it follows the formula 
+```
+mysurvey_<bin_type>_<ncomponents>-comp_<extcorr>_minSNR=<eline_SNR_min>_minANR=<eline_ANR_min>_<debug>_<df_fname_tag>.hd5.
+```
+
+###`load_df()`
+`load_df(mysurvey, ...)` loads DataFrames created using `make_df(mysurvey, ...)`. See the docstring for detailed information about options and parameters that can be passed. 
+
+###`make_metadata_df()`
+`make_metadata_df(mysurvey, **kwargs)` calls `mysurvey.make_metadata_df(**kwargs)`. 
+
+###`load_metadata_df()`
+`load_metadata_df(mysurvey)` calls `mysurvey.load_metadata_df()`. 
 
 and so on. 
 
