@@ -21,9 +21,9 @@ and so on.
 
 ## Requirements
 
-In order to implement support for data from a new source (which we will call `mysurvey` in this example), do the following.
+In order to implement support for data from a new source (which we will call `mysurvey` in this example), carry out the following steps:
 
-### Edit your configuration file 
+### 1. Edit your configuration file 
 Add a new entry to your local configuration file called `mysurvey` with key/value pairs as follows:
 ```json
     "mysurvey": {
@@ -53,9 +53,11 @@ Add a new entry to your local configuration file called `mysurvey` with key/valu
     },
 ```
 
-## Create a new module called `mysurvey` 
+## 2. Create a new module called `mysurvey` 
 
-`mysurvey` must contain the following functions: 
+`mysurvey` should contain the following functions: 
+1. `process_galaxies()` (required)
+2. `make_metadata_df()` (optional)
 
 ### `process_galaxies(args)`
 
@@ -131,6 +133,34 @@ def process_galaxies(args):
     logger.info(f"Finished processing galaxy {gal} ({gg})")
 
     return rows_arr, colnames
+
+```
+
+### `make_metadata_df()`
+
+#### Inputs 
+No inputs are required, although you can provide input arguments if you wish. These must be passed to `io.make_metadata_df()`. 
+
+#### Outputs
+The function itself must return nothing, but this function **must** save a metadata DataFrame to `settings["mysurvey"]["output_path"]`. Any filename can be used, with the caveat that you must 
+
+#### Template
+```python
+def make_metadata_df(arg1, arg2):
+
+    # Load a .csv file containing galaxy metadata 
+    df_metadata = pd.read_csv("some_metadata_file")
+
+    # Do some calculations, e.g. calculate the angular scale
+    df_metadata["kpc per arcsec"] = df_metadata["D_A (Mpc)"] * 1e3 * np.pi / 180.0 / 3600.0
+
+    # Rename some columns to ensure consistency with spaxelsleuth column conventions, e.g. ensure that the galaxy names are stored in the "ID" column
+    df_metadata = df_metadata.rename(columns={
+            "galaxy_name": "ID",
+        })
+
+    
+
 
 ```
 
