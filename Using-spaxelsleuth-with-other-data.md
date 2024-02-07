@@ -89,11 +89,29 @@ where
 * `colnames` is a list of strings corresponding to the columns in `rows_arr`. These **must** be in the same order - i.e., `colnames[0]` must correspond to the quantity in column `rows_arr[:, 0]` and so on. 
 Note that the galaxy ID **must** be stored as a column as "ID". 
 
-#### Template 
+### `make_metadata_df()`
 
-Below is a template to get you started:
+#### Inputs 
+No inputs are required, although you can provide input arguments if you wish. These must be passed to `io.make_metadata_df()`. 
+
+#### Outputs
+The function itself must return nothing, but this function **must** save a metadata DataFrame to `settings["mysurvey"]["output_path"]`. Any filename can be used, with the caveat that you must 
+
+## Template
+Below is a template you can use to get started.
 
 ```python
+from pathlib import Path
+import pandas as pd
+
+from spaxelsleuth.utils.misc import _2d_map_to_1d_list
+# etc.
+
+# Paths
+input_path = Path(settings["mysurvey"]["input_path"])
+output_path = Path(settings["mysurvey"]["output_path"])
+data_cube_path = Path(settings["mysurvey"]["data_cube_path"])
+
 
 def process_galaxies(args):
     # Extract input arguments
@@ -134,18 +152,7 @@ def process_galaxies(args):
 
     return rows_arr, colnames
 
-```
 
-### `make_metadata_df()`
-
-#### Inputs 
-No inputs are required, although you can provide input arguments if you wish. These must be passed to `io.make_metadata_df()`. 
-
-#### Outputs
-The function itself must return nothing, but this function **must** save a metadata DataFrame to `settings["mysurvey"]["output_path"]`. Any filename can be used, with the caveat that you must 
-
-#### Template
-```python
 def make_metadata_df(arg1, arg2):
 
     # Load a .csv file containing galaxy metadata 
@@ -171,11 +178,18 @@ def make_metadata_df(arg1, arg2):
     """
 
     # Save to file 
-    df_metadata.to_hdf(os.path.join(settings["mysurvey"]["output_path"] / "mysurvey_metadata.hd5")
+    df_metadata.to_hdf(os.path.join(output_path / "mysurvey_metadata.hd5")
 
     return 
 
 
+def load_metadata_df():
+    if not os.path.exists(output_path / "mysurvey_metadata.hd5"):
+        raise FileNotFoundError(
+            f"File {output_path / 'mysurvey_metadata.hd5'} not found. Did you remember to run make_metadata_df() first?"
+        )
+    df_metadata = pd.read_hdf(output_path / "mysurvey_metadata.hd5")
+    return df_metadata
 ```
 
 ***
