@@ -18,13 +18,13 @@
 mysurvey_<bin_type>_<ncomponents>-comp_<extcorr>_minSNR=<eline_SNR_min>_minANR=<eline_ANR_min>_<debug>_<df_fname_tag>.hd5.
 ```
 
-###`load_df()`
+### `load_df()`
 `load_df(mysurvey, ...)` loads DataFrames created using `make_df(mysurvey, ...)`. See the docstring for detailed information about options and parameters that can be passed. 
 
-###`make_metadata_df()`
+### `make_metadata_df()`
 `make_metadata_df(mysurvey, **kwargs)` calls `mysurvey.make_metadata_df(**kwargs)`. 
 
-###`load_metadata_df()`
+### `load_metadata_df()`
 `load_metadata_df(mysurvey)` calls `mysurvey.load_metadata_df()`. 
 
 and so on. 
