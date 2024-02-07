@@ -2,21 +2,20 @@
 
 # How does it work?
 
-`spaxelsleuth.io` is the module containing functions for with creating and loading DataFrames. It contains the following submodules:
-* `io.io`: generic functions for creating and loading both the "metadata" and the "full" spaxelsleuth DataFrames:
-    * `make_df(survey)`: creates and writes the full `spaxelsleuth` DataFrame for data from source `mysurvey`. 
+## `spaxelsleuth.io.io`
+
+`spaxelsleuth.io.io` is the module containing generic functions for creating and loading both the "metadata" and the "full" spaxelsleuth DataFrames. It contains the following functions:
+    * `make_df(mysurvey)`: creates and writes the full `spaxelsleuth` DataFrame for data from source `mysurvey`. 
         1. The "metadata" DataFrame corresponding to `mysurvey` is loaded if such a function exists (see `make_metadata_df()` below). 
         2. Under the hood, it calls `mysurvey.process_galaxies()` for each galaxy in `mysurvey` (and runs these across multiple cores to reduce computation time), and consolidates the output into a single DataFrame in which each row represents a pixel or spatial bin and each column represents an associated quantity, e.g. `v_gas`. See the `process_galaxies()` section below for the required inputs and outputs of this function.
         3. If a metadata DataFrame is present, it is merged with the full DataFrame on galaxy ID. 
         4. `utils.add_columns()` is then called, which calculates additional data products, e.g. SFRs, extinctions, metallicities, etc. based on the columns returned by `mysurvey.process_galaxies()` and adds them to the DataFrame. Data quality and S/N cuts are optionally applied in this step via flags that can be set by the user. 
         5. The DataFrame is then saved to file in the output directory (specified in the configuration file as `settings["mysurvey"]["output_path"]`). The filename can be specified by the user as an input argument; otherwise, it follows the formula `mysurvey_<bin_type>_<ncomponents>-comp_<extcorr>_minSNR=<eline_SNR_min>_minANR=<eline_ANR_min>_<debug>_<df_fname_tag>.hd5.`
 
+    * `load_df(mysurvey)`: loads DataFrames created using `make_df()`. 
+    * `make_metadata_df(mysurvey)`: calls `mysurvey.make_metadata_df()`. 
+    * `load_metadata_df(mysurvey)`: calls `mysurvey.load_metadata_df()`. 
 
-    * `load_df(survey)`: loads DataFrames created using `make_df()`. 
-    * `make_metadata_df(survey)`:
-    * `load_metadata_df(survey)`:
-* `io.sami.py`: 
-* `io.lzifu.py`:
 and so on. 
 
 # Requirements
@@ -36,7 +35,7 @@ Add a new entry to your local configuration file called `mysurvey` with key/valu
             2,
             3
         ],
-        "bin_types": [        // Spatial binning scheme options.
+        "bin_types": [        // Spatial binning scheme options. "default" refers to unbinned data.
             "default"
         ],
         "eline_list": [       // List of emission lines that have been fitted to your data set.
@@ -50,6 +49,7 @@ Add a new entry to your local configuration file called `mysurvey` with key/valu
             "SII6716",
             "SII6731"
         ],
+        "sigma_inst_kms": 40, // Instrumental resolution (measured as the sigma of a Gaussian LSF).
     },
 ```
 
@@ -137,6 +137,11 @@ def process_galaxies(args):
     _2dmap_dict["HALPHA error (total)"] = halpha_total_flux_map_err
     # etc.
 
+    # Access keyword arguments passed to io.make_df() as follows:
+    some_kwarg = kwargs["some_kwarg"]
+    some_other_kwarg = kwargs["some_other_kwarg"]
+    # etc. 
+
     """
     Tips:
      - Check out io.sami, io.hector, io.s7 and io.lzifu for examples of how to process data in different formats. 
@@ -200,3 +205,59 @@ def load_metadata_df():
     df_metadata = pd.read_hdf(output_path / "mysurvey_metadata.hd5")
     return df_metadata
 ```
+
+# Usage 
+
+To use your newly created submodule for handling `mysurvey` data, do the following: 
+
+```python
+from spaxelsleuth import load_user_config
+load_user_config("/path/to/custom/config/file/.spaxelsleuthconfig.json")
+from spaxelsleuth.io.io import make_df, load_df, make_metadata_df, load_metadata_df
+
+nthreads = 10
+ncomponents = 1
+eline_SNR_min = 3
+eline_ANR_min = 3
+correct_extinction = True
+
+
+# Create the DataFrames
+make_metadata_df(survey="mysurvey", arg1="method 1", arg2=10)  # Note that you can pass in arguments to mysurvey.make_metadata_df() here
+df_metadata = load_metadata_df(survey="mysurvey")
+
+
+# Create the DataFrame
+make_df(survey="mysurvey",
+        bin_type="default",
+        ncomponents=ncomponents,
+        eline_SNR_min=eline_SNR_min,
+        eline_ANR_min=eline_ANR_min,
+        correct_extinction=correct_extinction,
+        metallicity_diagnostics=[
+            "N2Ha_PP04",
+        ],
+        nthreads=nthreads,
+        some_kwarg=999,
+        some_other_kwarg=False,
+)
+
+# Load the DataFrame
+df = load_df(
+        survey="mysurvey",
+        bin_type="default",
+        ncomponents=ncomponents,
+        eline_SNR_min=eline_SNR_min,
+        eline_ANR_min=eline_ANR_min,
+        correct_extinction=correct_extinction,
+)
+```
+
+# Adding your survey submodules to `spaxelsleuth`
+If you have created a submodule for a particular survey and think it might be useful for others, feel free to go ahead and create a branch! 
+
+
+
+
+
+
