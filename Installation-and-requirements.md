@@ -20,6 +20,7 @@ pip install .
 * extinction
 * numpy
 * pandas
+* tables
 
 If spaxelsleuth is installed using pip, it will throw an error if you are missing any of the required packages. 
  
