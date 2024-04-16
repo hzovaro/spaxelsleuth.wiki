@@ -11,7 +11,7 @@ pip install .
 
 ## Requirements 
 
-`spaxelsleuth` requires **python 3.10 or later**. I cannot guarantee that it will work with earlier versions of python. I recommend creating a python 3.10 virtual environment using e.g. conda and then installing the prerequisite packages.
+`spaxelsleuth` requires **python 3.10 or 3.11**. I cannot guarantee that it will work with earlier versions of python. I recommend creating a virtual environment using e.g. conda and then installing the prerequisite packages.
 
 `spaxelsleuth` requires the following packages:
 * astropy
