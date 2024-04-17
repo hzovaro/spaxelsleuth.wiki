@@ -29,5 +29,7 @@ The settings themselves can be accessed in the form of a `dict` using
 from spaxelsleuth.config import settings
 input_path = settings["sami"]["input_path"]  # for example
 ```
-## Important note
-Changing the config file during a python session will generally fail to update `settings` properly, most likely due to issues associated with updating global variables across files. If you need to change the configuration file, it is best to start over in a new python instance. Additionally, sometimes calls to `load_user_config()` fail to update `settings` in all modules. I am unsure why this is. If you encounter this error, start over in a new python instance, or try changing the order in which you call certain functions. 
+## Known issues
+* Calling `load_user_config()` generally only works as intended the first time it is called. Multiple calls to `load_user_config()` during a python session will generally fail to update `settings` properly, most likely due to issues associated with updating global variables across files. If you need to change the configuration file, it is best to start over in a new python instance. 
+
+* Occasionally, `load_user_config()` fails to update `settings` in all modules. I am unsure why this is. If you encounter this error, start over in a new python instance, or try changing the order in which you call certain functions. 
