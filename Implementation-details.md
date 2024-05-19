@@ -1,7 +1,7 @@
 This section provides some details as to how various quantities are computed in the DataFrames output by `spaxelsleuth`. Please see the docstrings for the relevant functions for further details.
 
 # Distance calculations
-Angular diameter distances and luminosity distances are used in the computation of various quantities, including angular scales and luminosities. These distances are computed from the redshifts assuming a flat $\Lambda$CDM cosmology with default cosmological parameters $H_0 = 70\,\rm km \, s^{-1} \, Mpc^{-1}$, $\Omega_0 = 0.3$ and $\Omega_\Lambda = 1 - \Omega_0 = 0.7$. These can be configured in the user config file as 
+Angular diameter distances and luminosity distances are used in the computation of various quantities, including angular scales and luminosities. These distances are computed from the redshifts assuming a flat $\Lambda$CDM cosmology with default cosmological parameters $H_0 = 70 \rm km s^{-1} Mpc^{-1}$, $\Omega_0 = 0.3$ and $\Omega_\Lambda = 1 - \Omega_0 = 0.7$. These can be configured in the user config file as 
 ```!json
 {
     ...
