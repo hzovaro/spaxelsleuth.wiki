@@ -28,37 +28,41 @@ load_user_config("/path/to/config/file/.my_custom_config.json")
 4. **Create the metadata DataFrame**, which containts redshifts, stellar masses, and other "global" galaxy properties for each SAMI galaxy:
 
 ```py
-from spaxelsleuth.loaddata.sami import make_sami_metadata_df
+from spaxelsleuth.io.io import make_metadata_df
 import os
-make_sami_metadata_df(nthreads=os.cpu_count())
+make_metadata_df(survey="sami", nthreads=os.cpu_count())
 ```
 
 5. **Create the SAMI spaxel DataFrame**:
 ```py
-from spaxelsleuth.loaddata.sami import make_sami_df
+from spaxelsleuth.io.io import make_df
 DEBUG = True
-make_sami_df(bin_type="default", 
-             ncomponents="recom", 
-             eline_SNR_min=5, 
-             correct_extinction=True,
-             metallicity_diagnostics=["R23_KK04"],
-             nthreads=os.cpu_count(),
-             debug=DEBUG)
+make_df(survey="sami",
+        bin_type="default", 
+        ncomponents="recom", 
+        eline_SNR_min=5, 
+        eline_ANR_min=3, 
+        correct_extinction=False,
+        metallicity_diagnostics=["R23_KK04"],
+        nthreads=nthreads,
+        debug=DEBUG)
 ```
-where `DEBUG = True` will cause `make_sami_df` to run only on a subset of 10 galaxies to save time (and disk space). 
+where `DEBUG = True` will cause `make_df` to run only on a subset of galaxies to save time (and disk space). 
 
 See the docstrings within for details on how to process data with different emission line fitting and/or binning schemes, how to apply different S/N cuts, etc. **Note that you will need approximately 8 GB to store the DataFrame containing all SAMI galaxies.**
 
 5. **Load the DataFrames**:
 
 ```py
-from spaxelsleuth.loaddata.sami import load_sami_df, load_sami_metadata_df
-df_metadata = load_sami_metadata_df()
-df = load_sami_df(ncomponents="recom",
-                  bin_type="default",
-                  eline_SNR_min=5,
-                  correct_extinction=True,
-                  debug=DEBUG)
+from spaxelsleuth.io.io import load_df, load_metadata_df
+df_metadata = load_metadata_df(survey="sami")
+df, ss_params = load_df(survey="sami",
+                ncomponents="recom",
+                bin_type="default",
+                eline_SNR_min=5,
+                eline_ANR_min=3,
+                correct_extinction=False,
+                debug=DEBUG)
 ```
 
 where `df_metadata` contains "metadata" (e.g. stellar masses, coordinates, redshifts) for each galaxy and should look like this:
@@ -68,6 +72,10 @@ where `df_metadata` contains "metadata" (e.g. stellar masses, coordinates, redsh
 and `df` is the DataFrame containing the spaxel-by-spaxel information for each galaxy and should look like this:
 
 <img width="1259" alt="image" src="https://github.com/hzovaro/spaxelsleuth/assets/8605672/9a44b8e9-008d-4a60-a308-b8d8697bf543">
+
+and `ss_params` is a Pandas Series containing the settings that were used to create the DataFrame:
+
+![image](https://github.com/hzovaro/spaxelsleuth/assets/8605672/307cf035-0bf0-43fa-94ec-2705d3cceca7)
 
 6. **Do your analysis** - e.g., make some plots:
 
@@ -91,8 +99,6 @@ plot2dhistcontours(df=df,
               col_y=f"log HALPHA EW (total)",
               col_z="count", log_z=True,
               plot_colorbar=True)
-
-plt.show()
 ```
 
 Which (depending on the galaxies for which you have data) should produce the outputs
