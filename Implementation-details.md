@@ -11,7 +11,7 @@ Angular diameter distances and luminosity distances are used in the computation 
 }
 ```
 
-Currently the distance calculations are performed in the survey-specific  submodules of `io`, e.g. `io.sami`.
+Currently the distance calculations are performed in the survey-specific submodules of `io`, e.g. `io.sami`, using [astropy.cosmology.FlatLambdaCDM](https://docs.astropy.org/en/stable/cosmology/index.html).
 
 # S/N and data quality cuts 
 *Functions*: `utils.dqcut.set_flags()`, `utils.dqcut.apply_flags()`
