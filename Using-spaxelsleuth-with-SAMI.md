@@ -1,6 +1,9 @@
 # Quick start guide 
 
-A Jupyter notebook showing you how to get up and running with `spaxelsleuth` using the SAMI data set is provided in examples/Examples - SAMI.ipynb. This notebook shows you how to create the necessary DataFrames and how to create plots. *I highly recommend you start here*.
+This guide steps you through using `spaxelsleuth` with SAMI data, and are included in the series of example scripts and Jupyter notebooks that come pre-installed to help you get started:
+* `scripts/basic_sami_script.py` - steps you through creating & loading the necessary DataFrames.
+* `examples/Examples - SAMI.ipynb` - steps you through creating & loading the necessary DataFrames, plus demonstrates plotting capabilities.
+* `examples/Quick look plots - SAMI.ipynb` - how to plot "summary" figures for SAMI galaxies.
 
 The most basic way to use `spaxelsleuth` with SAMI data is as follows:
 
