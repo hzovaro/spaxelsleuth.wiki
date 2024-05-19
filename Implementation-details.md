@@ -1,5 +1,16 @@
 This section provides some details as to how various quantities are computed in the DataFrames output by `spaxelsleuth`. Please see the docstrings for the relevant functions for further details.
 
+# Distance calculations
+Angular diameter distances and luminosity distances are used in the computation of various quantities, including angular scales and luminosities. These distances are computed from the redshifts assuming a flat $\Lambda$CDM cosmology with cosmological parameters that can be configured in the user config file as 
+```!json
+{
+    "H_0": 70,
+    "Omega_0": 0.3,
+}
+```
+
+Currently the distance calculations are performed in the survey-specific  submodules of `io`, e.g. `io.sami`.
+
 # S/N and data quality cuts 
 *Functions*: `utils.dqcut.set_flags()`, `utils.dqcut.apply_flags()`
 
