@@ -95,9 +95,9 @@ cd ../../reference/hector/
 git add *.hd5
 git commit -m "Updated reference DataFrames"
 ```
-5. Remove any changes you've made to the regression tests using `git checkout <filename>`.
+5. Remove any changes you've made to the regression tests using e.g. `git checkout hector_regression_test.py`.
 
-6. Finally, run the regression tests one last time to double-check that the files have been copied over correctly. 
+6. Finally, run the regression tests one more time to double-check that the files have been copied over correctly. 
 
 ## Running Hector integration & regression tests locally 
 Due to the hard GitHub repository size limit, it is not feasible to run GitHub workflows for Hector data on large numbers of galaxies (as of May 2024, the tests are only run on data products from a single galaxy). Additionally, it is not possible to upload individual files >100 MB in size to GitHub unless you use Git Large File Storage (LFS) (I experimented with using this and decided against it since it was unintuitive and cumbersome to use, and [can result in the repository becoming bricked such that it must be permanently deleted and re-created](https://docs.github.com/en/repositories/working-with-files/managing-large-files/removing-files-from-git-large-file-storage#git-lfs-objects-in-your-repository)). As a result, the current automatic tests are not very comprehensive since they only run on a single galaxy. 
