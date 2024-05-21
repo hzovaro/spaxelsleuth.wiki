@@ -19,10 +19,10 @@ pytest hector*
 ```
 2. Make a copy of `tests/integration_tests/test_config.json` called `tests/integration_tests/local_test_config.json`.
 
-3. Create a new directory to store the test data set. **Note that the directory structure in `data/` must match the expected locations of the different data products in `io.hector`.** As of May 2024 it should look like this: 
+3. Create a new directory `tests/local_test_data/hector/` to store the test data set. **Note that the directory structure in `data/` must match the expected locations of the different data products in `io.hector`.** As of May 2024 it should look like this: 
 
 ```
-/some/path/
+tests/local_test_data/hector/
 ├── data
 │   ├── cont_subtracted
 │   ├── cubes
@@ -36,16 +36,16 @@ pytest hector*
 3. Modify `local_test_config.json` to point to the directories containing your test data set: 
 ```json
     "hector": {
-        "output_path": "/some/path/output/",
-        "reference_output_path": "/some/path/reference/",
-        "input_path": "/some/path/data/",
-        "data_cube_path": "/some/path/data/cubes"
+        "output_path": "../local_test_data/hector/output/",
+        "reference_output_path": "../local_test_data/hector/reference/",
+        "input_path": "../local_test_data/hector/data/",
+        "data_cube_path": "../local_test_data/hector/data/cubes"
     }
 ```
 
-3a. If you've stored the local test data somewhere in the spaxelsleuth repository, make sure to add these directories to the `.gitignore`. 
+**Important note: if you've stored the local test data somewhere in the spaxelsleuth repository, be careful not to add or commit them to the repository!!**
 
-4. Then, copy the input files for a larger number of galaxies into the appropriate subfolders within `/some/path/data/`.
+4. Then, copy the input files for a larger number of galaxies into the appropriate subfolders within `/local_test_data/hector/data/`.
 
 5. Run `tests/integration_tests/hector_integration_test.py` to create new "reference" DataFrames against which future DataFrames can be compared:
 ```bash
@@ -54,7 +54,7 @@ python hector_integration_test.py local_test_config.json
 ```
 This will run `hector_integration_test.py` but will read & write files to the directories specified in `local_test_config.json` instead of the default `test_config.json`. 
 
-6. **IFF you are satisfied that they do not contain any bugs or errors**, copy the newly made DataFrames from `/some/path/output/` to `/some/path/reference/`.
+6. **IFF you are satisfied that they do not contain any bugs or errors**, copy the newly made DataFrames from `/local_test_data/output/` to `/local_test_data/reference/`.
 
 7. Run `python hector_integration_test.py local_test_config.json` one more time to check that you've copied the DataFrame over correctly.
 
