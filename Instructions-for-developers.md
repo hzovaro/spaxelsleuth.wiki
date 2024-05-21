@@ -12,7 +12,7 @@ package_data={
 In the `tests/` directory you will find a series of tests which check that the code is working as expected. Most (but not all) of these run as GitHub Actions automatically on push or pull requests to/from the `dev` or `main` branches on a subset of the full Hector and SAMI data sets. 
 * **Unit tests** test low-level functions used throughout the code, e.g. functions in `utils.density` for calculating the electron density.
 * **Integration tests** test the end-to-end functionality of `spaxelsleuth` by running `make_df` on test data sets in different configurations and using assertion tests to ensure that the output is as expected (e.g., checking that spaxels where the H$\alpha$ flux is NaN do not have finite SFRs, as these are calculated from the H$\alpha$ flux)
-* **Regression tests** check for changes against "reference" DataFrames that are assumed to contain no errors. 
+* **Regression tests** check for changes against "reference" DataFrames that are assumed to represent the "ground truth". 
 
 Unit tests are located in `tests/unit_tests` and the integration & regression tests are located in `tests/integration_tests`. 
 
@@ -28,7 +28,7 @@ pytest   # Will run both integration & regression tests for SAMI and Hector
 **Important note: prior to creating new DataFrames during the integration and regression tests, any existing DataFrames with the same input parameters in the `tests/output/` directory, e.g. from previous runs of these tests, are permanently deleted in order to save disk space.**
 
 ## Updating the reference DataFrames 
-Sometimes, you will make changes to the code that render the reference DataFrames obsolete - e.g., perhaps you've changed the way that SFRs are calculated, you've added or removed columns, or you've changed the name of some columns.
+Sometimes, you will make changes to the code that render the reference DataFrames obsolete - e.g., perhaps you've changed the way that SFRs are calculated, you've spotted a bug in how a column is calculated, you've added or removed columns, or you've changed some column names.
 In these cases, the regression tests will fail, and you will need to update them by doing the following:
 
 1. Before you do anything, write new unit tests to test any new functionality that you've added - e.g. if you've changed the SFR calculation, write a new unit test to make sure it works as expected.
