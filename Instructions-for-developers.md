@@ -42,6 +42,8 @@ pytest   # Will run all unit tests
 cd ../integration_tests
 pytest   # Will run both integration & regression tests for SAMI and Hector
 ```
+Note that you must be in the same directory as the python test scripts for them to run. 
+
 **Important note: prior to creating new DataFrames during the integration and regression tests, any existing DataFrames with the same input parameters in the `tests/output/` directory, e.g. from previous runs of these tests, are permanently deleted in order to save disk space.**
 
 ## Updating the reference DataFrames 
@@ -101,8 +103,8 @@ If you are running these tests locally then you can simply `rm` and `cp` the fil
 
 6. Finally, run the regression tests one more time to double-check that the files have been copied over correctly. 
 
-## Running Hector integration & regression tests locally 
-Due to the hard GitHub repository size limit, it is not feasible to run GitHub workflows for Hector data on large numbers of galaxies (as of May 2024, the tests are only run on data products from a single galaxy). Additionally, it is not possible to upload individual files >100 MB in size to GitHub unless you use Git Large File Storage (LFS) (I experimented with using this and decided against it since it was unintuitive and cumbersome to use, and [can result in the repository becoming bricked such that it must be permanently deleted and re-created](https://docs.github.com/en/repositories/working-with-files/managing-large-files/removing-files-from-git-large-file-storage#git-lfs-objects-in-your-repository)). As a result, the current automatic tests are not very comprehensive since they only run on a single galaxy. 
+## Running integration & regression tests locally 
+Due to the hard GitHub repository size limit, it is not feasible to run GitHub workflows for large numbers of galaxies (as of May 2024, the tests are only run on data products from a single galaxy). Additionally, it is not possible to upload individual files >100 MB in size to GitHub unless you use Git Large File Storage (LFS) (I experimented with using this and decided against it since it was unintuitive and cumbersome to use, and [can result in the repository becoming bricked such that it must be permanently deleted and re-created](https://docs.github.com/en/repositories/working-with-files/managing-large-files/removing-files-from-git-large-file-storage#git-lfs-objects-in-your-repository)). As a result, the current automatic tests are not very comprehensive since they only run on a small number of galaxies (one galaxy in the case of Hector due to the large file sizes!). 
 
 **I _strongly_ recommend that future developers run their own tests on a larger number of galaxies using files stored locally**:
 1. First, run `pytest` on the Hector integration & regression tests to make sure they do not return any errors on the single galaxy:
@@ -113,7 +115,7 @@ pytest hector*
 
 2. Make a copy of `tests/integration_tests/test_config.json` called `tests/integration_tests/local_test_config.json`.
 
-3. Create a new directory to store the test data set - e.g., `tests/local_test_data/hector/`. You can put these files anywhere you like. **Note that the directory structure in `data/` must match the expected locations of the different data products in `io.hector`.** As of May 2024 it should look like this: 
+3. Create a new directory to store the test data set - e.g., `tests/local_test_data/hector/`. You can put these files anywhere you like. **Note that the directory structure in `data/` must match the expected locations of the different data products in the survey submodule, e.g. `io.hector`.** For Hector, as of May 2024, the directory structure look like this: 
 
 ```
 tests/local_test_data/hector/
