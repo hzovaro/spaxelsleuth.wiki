@@ -1,3 +1,13 @@
+### Updating the Hector input catalogue
+`io.hector.make_metadata_df()` reads an input catalogue (stored in `data/0_2cubed_galaxies_v0_01.txt`) to get "metadata" e.g. stellar masses, redshifts, etc. for each galaxy. The precise format and contents of this file will undoubtedly change with future data releases. It's therefore important to update `make_metadata_df()` appropriately so that it correctly reads in the catalogue. 
+
+**Important note**: If you update the file format of the input catalogue (e.g. change it from a .txt file to a .fits) and find that the integration/regression tests pass locally but fail when run remotely as part of a GitHub workflow, it may be because GitHub can't "see" the file. Make sure you have added the appropriate extension to the `package_data` entry in `setup.py`, e.g.:
+```
+package_data={
+    "spaxelsleuth": ["**/*.csv", "**/*.json", "**/*.txt",  "**/*.fits"]
+}
+```
+
 ### Using Git LFS for running Hector integration & regression tests locally 
 Due to the large size (>100 MB) of the input FITS files required for integration & regression testing for the Hector submodule (found in `tests/data/hector`), Git Large File Storage (LFS) has been used to upload these to GitHub. If you do not have Git LFS installed, you can still clone into the repository, but the large files will not be fully downloaded and will instead represent pointers, meaning that the Hector integration & regression tests will fail. 
 
