@@ -82,7 +82,7 @@ df_reference = df_reference.rename(columns={
 compare_dataframes(df_new, df_reference)
 ```
 
-4. Once you've made the appropriate changes and the regression tests pass, it's time to update the reference DataFrames. These are tracked by git, so you will first have to delete the old ones using 
+4. Once you've made the appropriate changes and the regression tests pass, it's time to update the reference DataFrames. Unless you are running the tests on local data ([see Running Hector integration & regression tests locally ](https://github.com/hzovaro/spaxelsleuth/wiki/Instructions-for-developers#running-hector-integration--regression-tests-locally)), these are tracked by git, so you will first have to delete the old ones using 
 ```bash
 cd tests/reference/hector/
 git rm *.hd5 
@@ -95,6 +95,8 @@ cd ../../reference/hector/
 git add *.hd5
 git commit -m "Updated reference DataFrames"
 ```
+If you are running these tests locally then you can simply `rm` and `cp` the files without using git. 
+
 5. Remove any changes you've made to the regression tests using e.g. `git checkout hector_regression_test.py`.
 
 6. Finally, run the regression tests one more time to double-check that the files have been copied over correctly. 
@@ -151,6 +153,8 @@ This will run `hector_integration_test.py` but will read & write files to the di
 cp tests/local_test_data/hector/output *.hd5 tests/local_test_data/hector/reference
 ```
 
-7. Run `python hector_integration_test.py local_test_config.json` one more time to check that you've copied the DataFrame over correctly.
+7. Run `python hector_regression_test.py local_test_config.json` one more time to check that you've copied the DataFrame over correctly.
 
 8. Repeat step 7 whenever any changes are made to the codebase. 
+
+To update the reference DataFrames for the local tests, simply follow the steps in [Updating the reference DataFrames](https://github.com/hzovaro/spaxelsleuth/wiki/Instructions-for-developers#updating-the-reference-dataframes), but make sure to pass `local_test_config.json` as the input argument to the integration/regression tests, and be sure not to accidentally add any of the output files to the git repository. 
