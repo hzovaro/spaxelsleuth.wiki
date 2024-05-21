@@ -43,7 +43,7 @@ tests/local_test_data/hector/
     }
 ```
 
-**Important note: if you've stored the local test data somewhere in the spaxelsleuth repository, be careful not to add or commit them to the repository!!**
+**Important note: I added `tests/local_test_data` to the `.gitignore` to make sure your local test files will NOT be added to the git repository.**
 
 4. Then, copy the input files for a larger number of galaxies into the appropriate subfolders within `/local_test_data/hector/data/`.
 
