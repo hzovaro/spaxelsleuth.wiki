@@ -1,13 +1,3 @@
-# Updating the Hector input catalogue
-`io.hector.make_metadata_df()` reads an input catalogue (stored in `data/0_2cubed_galaxies_v0_01.txt`) to get "metadata" e.g. stellar masses, redshifts, etc. for each galaxy. The precise format and contents of this file will undoubtedly change with future data releases. It's therefore important to update `make_metadata_df()` appropriately so that it correctly reads in the catalogue. 
-
-**Important note**: If you update the file format of the input catalogue (e.g. change it from a .txt file to .fits) and find that the integration/regression tests pass locally but fail when run remotely as part of a GitHub workflow, it may be because GitHub can't "see" the file. Make sure you have added the appropriate extension to the `package_data` entry in `setup.py`, e.g.:
-```
-package_data={
-    "spaxelsleuth": ["**/*.csv", "**/*.json", "**/*.txt",  "**/*.fits"]
-}
-```
-
 # Tests
 In the `tests/` directory you will find a series of tests which check that the code is working as expected. Most (but not all) of these run as GitHub Actions automatically on push or pull requests to/from the `dev` or `main` branches on a subset of the full Hector and SAMI data sets. 
 * **Unit tests** test low-level functions used throughout the code, e.g. functions in `utils.density` for calculating the electron density.
@@ -104,7 +94,7 @@ If you are running these tests locally then you can simply `rm` and `cp` the fil
 6. Finally, run the regression tests one more time to double-check that the files have been copied over correctly. 
 
 ## Running integration & regression tests locally 
-Due to the hard GitHub repository size limit, it is not feasible to run GitHub workflows for large numbers of galaxies (as of May 2024, the tests are only run on data products from a single galaxy). Additionally, it is not possible to upload individual files >100 MB in size to GitHub unless you use Git Large File Storage (LFS) (I experimented with using this and decided against it since it was unintuitive and cumbersome to use, and [can result in the repository becoming bricked such that it must be permanently deleted and re-created](https://docs.github.com/en/repositories/working-with-files/managing-large-files/removing-files-from-git-large-file-storage#git-lfs-objects-in-your-repository)). As a result, the current automatic tests are not very comprehensive since they only run on a small number of galaxies (one galaxy in the case of Hector due to the large file sizes!). 
+Due to the hard GitHub repository size limit, it is not feasible to run the integration and regression via GitHub Actions for large numbers of galaxies. Additionally, it is not possible to upload individual files >100 MB in size to GitHub unless you use Git Large File Storage (LFS) (I experimented with using this and decided against it since it was unintuitive and cumbersome to use, and [can result in the repository becoming bricked such that it must be permanently deleted and re-created](https://docs.github.com/en/repositories/working-with-files/managing-large-files/removing-files-from-git-large-file-storage#git-lfs-objects-in-your-repository)). As a result, the current automatic tests are not very comprehensive since they only run on a small number of galaxies (one galaxy in the case of Hector due to the large file sizes!). 
 
 **I _strongly_ recommend that future developers run their own tests on a larger number of galaxies using files stored locally**:
 1. First, run `pytest` on the Hector integration & regression tests to make sure they do not return any errors on the single galaxy:
@@ -160,3 +150,13 @@ cp tests/local_test_data/hector/output *.hd5 tests/local_test_data/hector/refere
 8. Repeat step 7 whenever any changes are made to the codebase. 
 
 To update the reference DataFrames for the local tests, simply follow the steps in [Updating the reference DataFrames](https://github.com/hzovaro/spaxelsleuth/wiki/Instructions-for-developers#updating-the-reference-dataframes), but make sure to pass `local_test_config.json` as the input argument to the integration/regression tests, and be sure not to accidentally add any of the output files to the git repository. 
+
+# Updating the Hector input catalogue
+`io.hector.make_metadata_df()` reads an input catalogue (stored in `data/0_2cubed_galaxies_v0_01.txt`) to get "metadata" e.g. stellar masses, redshifts, etc. for each galaxy. The precise format and contents of this file will undoubtedly change with future data releases. It's therefore important to update `make_metadata_df()` appropriately so that it correctly reads in the catalogue. 
+
+**Important note**: If you update the file format of the input catalogue (e.g. change it from a .txt file to .fits) and find that the integration/regression tests pass locally but fail when run remotely as part of a GitHub Action, it may be because GitHub can't "see" the file. Make sure you have added the appropriate extension to the `package_data` entry in `setup.py`, e.g.:
+```
+package_data={
+    "spaxelsleuth": ["**/*.csv", "**/*.json", "**/*.txt",  "**/*.fits"]
+}
+```
