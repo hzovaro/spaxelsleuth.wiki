@@ -1,4 +1,4 @@
-## Updating the Hector input catalogue
+# Updating the Hector input catalogue
 `io.hector.make_metadata_df()` reads an input catalogue (stored in `data/0_2cubed_galaxies_v0_01.txt`) to get "metadata" e.g. stellar masses, redshifts, etc. for each galaxy. The precise format and contents of this file will undoubtedly change with future data releases. It's therefore important to update `make_metadata_df()` appropriately so that it correctly reads in the catalogue. 
 
 **Important note**: If you update the file format of the input catalogue (e.g. change it from a .txt file to .fits) and find that the integration/regression tests pass locally but fail when run remotely as part of a GitHub workflow, it may be because GitHub can't "see" the file. Make sure you have added the appropriate extension to the `package_data` entry in `setup.py`, e.g.:
@@ -16,6 +16,7 @@ In the `tests/` directory you will find a series of tests which check that the c
 
 Unit tests are located in `tests/unit_tests` and the integration & regression tests are located in `tests/integration_tests`. 
 
+## Running tests 
 The simplest way to run them is to use [pytest](https://docs.pytest.org/en/8.2.x/):
 ```bash
 cd tests/unit_tests
@@ -24,7 +25,6 @@ cd ../integration_tests
 pytest   # Will run both integration & regression tests for SAMI and Hector
 ```
 **It's a good idea to run these tests any time you make even minor changes to the code.**
-
 
 **Important note: prior to creating new DataFrames during the integration and regression tests, any existing DataFrames with the same input parameters in the `tests/output/` directory, e.g. from previous runs of these tests, are permanently deleted.** This is to save disk space. 
 
@@ -65,7 +65,6 @@ df_reference = df_reference.rename(columns={
 })
 compare_dataframes(df_new, df_reference)
 ```
-
 
 4. Once you've made the appropriate changes and the regression tests pass, it's time to update the reference DataFrames. These are tracked by git, so you will first have to delete the old ones using 
 ```bash
