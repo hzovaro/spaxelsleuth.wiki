@@ -82,7 +82,7 @@ df_reference = df_reference.rename(columns={
 compare_dataframes(df_new, df_reference)
 ```
 
-4. Once you've made the appropriate changes and the regression tests pass, it's time to update the reference DataFrames. Unless you are running the tests on local data ([see Running Hector integration & regression tests locally ](https://github.com/hzovaro/spaxelsleuth/wiki/Instructions-for-developers#running-hector-integration--regression-tests-locally)), these are tracked by git, so you will first have to delete the old ones using 
+4. Once you've made the appropriate changes and the regression tests pass, it's time to update the reference DataFrames. Unless you are running the tests on local data ([see Running Hector integration & regression tests locally](https://github.com/hzovaro/spaxelsleuth/wiki/Instructions-for-developers#running-hector-integration--regression-tests-locally)), these are tracked by git, so you will first have to delete the old ones using 
 ```bash
 cd tests/reference/hector/
 git rm *.hd5 
