@@ -9,12 +9,16 @@ package_data={
 ```
 
 ### Using Git LFS for running Hector integration & regression tests locally 
-Due to the large size (>100 MB) of the input FITS files required for integration & regression testing for the Hector submodule (found in `tests/data/hector`), Git Large File Storage (LFS) has been used to upload these to GitHub. If you do not have Git LFS installed, you can still clone into the repository, but the large files will not be fully downloaded and will instead represent pointers, meaning that the Hector integration & regression tests will fail. 
+Due to the hard GitHub repository size limit, it is not feasible to run GitHub workflows for Hector data on large numbers of galaxies (as of May 2024, the tests are only run on data products from a single galaxy). Additionally, it is not possible to upload individual files >100 MB in size to GitHub unless you use Git Large File Storage (LFS) (I experimented with using this and decided against it since it was unintuitive and cumbersome to use, and [can result in the repository becoming bricked such that it must be permanently deleted and re-created](https://docs.github.com/en/repositories/working-with-files/managing-large-files/removing-files-from-git-large-file-storage#git-lfs-objects-in-your-repository)). As a result, the current automatic tests are not very comprehensive since they only run on a single galaxy. 
 
-To properly download the Hector test files, you will need to install [Git Large File Storage](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage):
-1. Install Git LFS using the instructions [here](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage). 
-2. 
-
-Note that this only affects the Hector data, because the SAMI test data files are all <100 MB, and therefore do not require LFS to be uploaded to GitHub. 
-
-**If you can't get Git LFS to work and you can't access the test data:** don't panic! You can simply run the tests on some data you've downloaded locally. All you have to do is modify `tests/integration_tests/test_config.json` and change the `output_path`, `reference_output_path`, `input_path` and `data_cube_path` entries for `hector` to point to wherever your files are locally. Or, just copy the files into the `test/data/hector` subfolders as necessary. 
+**I _strongly_ recommend that future developers run their own tests on a larger number of galaxies using files stored locally**:
+1. First, run `pytest` on the Hector integration & regression tests to make sure they do not return any errors on the single galaxy:
+```
+cd tests/integration_tests
+pytest hector* 
+```
+2. Then, copy the input files for a larger number of galaxies into the appropriate folders within `tests/data/hector/` 
+3. Run `tests/hector_integration_test.py` to create new "reference" DataFrames against which future DataFrames can be compared.
+4. **IFF you are satisfied that they do not contain any bugs or errors**, copy the newly made DataFrames from `tests/output/hector` to `tests/reference/hector`.
+5. Run `tests/hector_regression_test.py` one more time to check that you've copied the DataFrame over correctly.
+6. Repeat step 5 whenever any changes are made. 
