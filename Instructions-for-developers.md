@@ -17,16 +17,15 @@ In the `tests/` directory you will find a series of tests which check that the c
 Unit tests are located in `tests/unit_tests` and the integration & regression tests are located in `tests/integration_tests`. 
 
 ## Running tests 
-The simplest way to run them is to use [pytest](https://docs.pytest.org/en/8.2.x/):
+The simplest way to run them is to use [pytest](https://docs.pytest.org/en/8.2.x/). **I strongly recommend running these tests any time you make even minor changes to the code.**
+
 ```bash
 cd tests/unit_tests
 pytest   # Will run all unit tests
 cd ../integration_tests
 pytest   # Will run both integration & regression tests for SAMI and Hector
 ```
-**It's a good idea to run these tests any time you make even minor changes to the code.**
-
-**Important note: prior to creating new DataFrames during the integration and regression tests, any existing DataFrames with the same input parameters in the `tests/output/` directory, e.g. from previous runs of these tests, are permanently deleted.** This is to save disk space. 
+**Important note: prior to creating new DataFrames during the integration and regression tests, any existing DataFrames with the same input parameters in the `tests/output/` directory, e.g. from previous runs of these tests, are permanently deleted in order to save disk space.**
 
 ## Updating the reference DataFrames 
 Sometimes, you will make changes to the code that render the reference DataFrames obsolete - e.g., perhaps you've changed the way that SFRs are calculated, you've added or removed columns, or you've changed the name of some columns.
