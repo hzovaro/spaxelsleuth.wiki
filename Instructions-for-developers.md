@@ -14,7 +14,24 @@ In the `tests/` directory you will find a series of tests which check that the c
 * **Integration tests** test the end-to-end functionality of `spaxelsleuth` by running `make_df` on test data sets in different configurations and using assertion tests to ensure that the output is as expected (e.g., checking that spaxels where the H$\alpha$ flux is NaN do not have finite SFRs, as these are calculated from the H$\alpha$ flux)
 * **Regression tests** check for changes against "reference" DataFrames that are assumed to represent the "ground truth". 
 
-Unit tests are located in `tests/unit_tests` and the integration & regression tests are located in `tests/integration_tests`. 
+Unit tests are located in `tests/unit_tests` and the integration & regression tests are located in `tests/integration_tests` (as of May 2024):
+```
+integration_tests/
+├── hector_integration_test.py
+├── hector_regression_test.py
+├── sami_integration_test.py
+├── sami_regression_test.py
+└── test_config.json
+unit_tests/
+├── test_config.json
+├── test_continuum.py
+├── test_electron_density.py
+├── test_get_label.py
+├── test_io.py
+├── test_load_user_config.py
+├── test_temperature_and_metallicity.py
+└── test_velocity.py
+```
 
 ## Running tests 
 The simplest way to run them is to use [pytest](https://docs.pytest.org/en/8.2.x/). **I strongly recommend running these tests any time you make even minor changes to the code.**
