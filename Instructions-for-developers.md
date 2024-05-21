@@ -1,5 +1,3 @@
-# Instructions for developers 
-
 ### Using Git LFS for running Hector integration & regression tests locally 
 Due to the large size (>100 MB) of the input FITS files required for integration & regression testing for the Hector submodule (found in `tests/data/hector`), Git Large File Storage (LFS) has been used to upload these to GitHub. If you do not have Git LFS installed, you can still clone into the repository, but the large files will not be fully downloaded and will instead represent pointers, meaning that the Hector integration & regression tests will fail. 
 
