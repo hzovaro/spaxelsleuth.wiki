@@ -11,10 +11,5 @@
 ```
 # Usage
 
-The most basic way to use `spaxelsleuth` with S7 data is as follows:
-
-1. Create the S7 metadata DataFrame by running `loaddata.s7.make_s7_metadata_df()`. 
-1. Create S7 spaxel DataFrames by running `loaddaata.s7.make_s7_df()`. See the docstrings within for details on how to process data with different emission line fitting and/or binning schemes, how to apply different S/N cuts, etc.
-2. After running `make_s7_df()`, the DataFrame can be loaded using `loaddata.s7.load_s7_df()`. 
-
-A Jupyter notebook showing you how to get up and running with `spaxelsleuth` using S7 data is provided in examples/Examples - S7.ipynb. This notebook shows you how to create the necessary DataFrames and how to create plots. *I highly recommend you start here*. 
+A python script demonstrating how to get up and running with `spaxelsleuth` using S7 data is provided in `scripts/basic_s7_script.py`.  
+There is also a Jupyter notebook provided in `examples/Examples - S7.ipynb` which shows you how to create the necessary DataFrames and how to create plots. *I highly recommend you start here*. 
