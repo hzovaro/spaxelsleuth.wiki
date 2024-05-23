@@ -11,5 +11,4 @@
 ```
 # Usage
 
-A python script demonstrating how to get up and running with `spaxelsleuth` using S7 data is provided in `scripts/basic_s7_script.py`.  
-There is also a Jupyter notebook provided in `examples/Examples - S7.ipynb` which shows you how to create the necessary DataFrames and how to create plots. *I highly recommend you start here*. 
+A python script demonstrating how to get up and running with `spaxelsleuth` using S7 data is provided in `scripts/basic_s7_script.py`. There is also a Jupyter notebook provided in `examples/Examples - S7.ipynb` which shows you how to create the necessary DataFrames and how to create plots. *I highly recommend you start here*. 
